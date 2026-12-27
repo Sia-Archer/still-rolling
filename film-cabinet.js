@@ -295,7 +295,7 @@ class FilmCabinet extends HTMLElement {
   .stage{position:absolute;top:50%;left:50%;width:390px;height:844px;transform-origin:center;touch-action:none;user-select:none;-webkit-user-select:none}
   canvas,.keys{position:absolute;inset:0;width:100%;height:100%}
   .keys button{position:absolute;border:0;border-radius:9px;background:none;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-  button:focus-visible{outline:1px solid #ede9e3;outline-offset:-3px}
+  .keys button:focus-visible{outline:1px solid #ede9e3;outline-offset:-3px}
   dialog{--edge:clamp(20px,7vw,36px);--dim:#aaa9a6;--line:#ffffff24;box-sizing:border-box;border:none;padding:0;margin:auto;background:#0b0b0c;color:#f2f0ec;width:min(100vw,490px);height:min(100dvh,920px);max-width:100vw;max-height:100dvh;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
   dialog::backdrop{background:#050505db;backdrop-filter:blur(20px)}
   form{height:100%;display:flex;flex-direction:column}
@@ -303,6 +303,8 @@ class FilmCabinet extends HTMLElement {
   form [hidden]{display:none!important}
   form button,input,select,textarea{background:none;border:0;padding:0;color:inherit;font:inherit;border-radius:0;appearance:none;-webkit-appearance:none}
   form button,select,summary{cursor:pointer}
+  dialog:focus,header:focus,form :is(button,summary,a):focus{outline:none}
+  form :is(button,summary,a):focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#e4dfd7}
   form button{min-height:44px}
   form button:disabled{opacity:.4}
   header,nav,.between{display:flex;align-items:center;justify-content:space-between}
@@ -313,7 +315,12 @@ class FilmCabinet extends HTMLElement {
   nav{border-bottom:1px solid var(--line)}
   nav button{color:#969593;letter-spacing:1.5px;position:relative;font-size:12px;width:19%}
   nav button[aria-pressed=true]{color:white}
-  nav button[aria-pressed=true]::after{content:"";position:absolute;left:25%;bottom:-1px;width:50%;height:1.5px;background:#eee}
+  /* The four 19% tabs are spaced 27% apart. Move a single half-tab line. */
+  nav button:first-child::after{content:"";position:absolute;left:25%;bottom:-1px;width:50%;height:1.5px;background:#eee;pointer-events:none;transform:translateX(calc(var(--tab-index,0) * 27 / 9.5 * 100%))}
+  @media(prefers-reduced-motion:no-preference){
+   nav button{transition:color .18s ease}
+   nav button:first-child::after{transition:transform .28s cubic-bezier(.22,.8,.25,1)}
+  }
   main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--edge) calc(22px + env(safe-area-inset-bottom))}
   .hero{margin:0 calc(-1 * var(--edge)) 20px;position:relative;background:#050505}
   .hero canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:390/233}
@@ -365,7 +372,7 @@ class FilmCabinet extends HTMLElement {
   @media(max-height:700px){.hero canvas,.mini{max-height:27dvh;object-fit:contain}label{margin-top:16px}.files{margin-top:22px}}
   </style><div class="stage"><canvas aria-hidden="true"></canvas><div class="keys"></div></div>
   <dialog aria-label="编辑收藏"><form novalidate autocomplete="off">
-  <header><button type="button" name="cancel" autofocus>取消</button>编辑收藏<button name="save">应用</button></header>
+  <header tabindex="-1" autofocus><button type="button" name="cancel">取消</button>编辑收藏<button name="save">应用</button></header>
   <nav aria-label="编辑内容"><button type="button">影院</button><button type="button">胶卷</button><button type="button">画面</button><button type="button">片尾</button></nav>
   <main>
    <div class="rollbar between" hidden><label><select name="which" aria-label="选择胶卷"></select></label><button type="button" name="more">＋ 新建一卷</button></div>
@@ -507,6 +514,7 @@ class FilmCabinet extends HTMLElement {
    }
   }
   const tab=i=>{
+   nav[0].style.setProperty('--tab-index',i)
    nav.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));panes[j].hidden=j!==i})
    bar.hidden=!i;main.scrollTop=0;notice.textContent='';draw()
   }
