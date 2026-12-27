@@ -298,15 +298,14 @@ class FilmCabinet extends HTMLElement {
   .keys button:focus-visible{outline:1px solid #ede9e3;outline-offset:-3px}
   dialog{--edge:clamp(20px,7vw,36px);--dim:#aaa9a6;--line:#ffffff24;box-sizing:border-box;border:none;padding:0;margin:auto;background:#0b0b0c;color:#f2f0ec;width:min(100vw,490px);height:min(100dvh,920px);max-width:100vw;max-height:100dvh;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
   dialog::backdrop{background:#050505db;backdrop-filter:blur(20px)}
-  form{height:100%;display:flex;flex-direction:column}
-  form *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-  form [hidden]{display:none!important}
-  form button,input,select,textarea{background:none;border:0;padding:0;color:inherit;font:inherit;border-radius:0;appearance:none;-webkit-appearance:none}
-  form button,select,summary{cursor:pointer}
-  dialog:focus,header:focus,form :is(button,summary,a):focus{outline:none}
-  form :is(button,summary,a):focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#e4dfd7}
-  form button{min-height:44px}
-  form button:disabled{opacity:.4}
+
+  .preview{height:100%;display:flex;flex-direction:column}
+  .preview *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  button{border:0;padding:0;background:none;font:inherit;color:inherit;min-height:44px;cursor:pointer}
+  dialog:focus,header:focus,button:focus,a:focus{outline:none}
+  button:focus-visible,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+  a{color:inherit;text-decoration:none}
   header,nav,.between{display:flex;align-items:center;justify-content:space-between}
   header,nav{padding-inline:var(--edge);flex:none}
   header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:6px;letter-spacing:1.6px;font-size:13px}
@@ -324,116 +323,49 @@ class FilmCabinet extends HTMLElement {
   main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--edge) calc(22px + env(safe-area-inset-bottom))}
   .hero{margin:0 calc(-1 * var(--edge)) 20px;position:relative;background:#050505}
   .hero canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:390/233}
-  .hero button{position:absolute;right:var(--edge);bottom:4px;display:flex;gap:7px;align-items:center;font-size:12px;text-shadow:0 1px 4px #000;letter-spacing:1px}
-  svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-  label,.sub{display:block;font-size:11px;color:var(--dim);letter-spacing:1.1px}
-  label{margin-top:24px}
-  input,select{width:100%;height:45px;font-size:13px;outline:none;border-bottom:1px solid var(--line);color:#f5f3ee;caret-color:#f5f3ee;text-overflow:ellipsis}
-  input::placeholder{color:#898885;font-size:inherit}
-  input:focus,select:focus-visible{border-color:#f0ede8}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .names{grid-template-columns:1fr 25px 1fr;gap:13px}
-  .names i{align-self:end;font:italic 18px/45px Georgia,serif;color:#9b9892;text-align:center}
-  .files{margin-top:36px;color:#d5d3cf;font-size:12px;letter-spacing:1px}
-  summary{list-style:none;line-height:46px}
-  summary::-webkit-details-marker{display:none}
-  summary:after{content:'＋';margin-left:10px;color:#aaa}details[open] summary:after{content:'−'}
-  .files button,.files summary{color:#c1bfbc}
-  .files button:hover,summary:hover{color:white}
-  .files details{border-bottom:1px solid var(--line)}
-  .files p,.help{font-size:11px;color:var(--dim);line-height:1.8;letter-spacing:.3px;margin:10px 0 0}
-  .files a{color:inherit;text-underline-offset:3px}
-  .files details[open] .help{margin:0 0 4px}
-  output:not(:empty){padding:10px var(--edge);color:#ffd6be;background:#241b16;font-size:13px}
-  .rollbar{margin:14px 0 18px;gap:16px}
-  .rollbar label{position:relative;flex:1;margin:0}
-  .rollbar label:after{content:'';position:absolute;right:4px;top:16px;width:6px;height:6px;border:solid #aaa;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
-  select{font-size:13px;padding-right:22px;border:0}select:focus-visible{border-bottom:1px solid}
-  option{background:#161616;color:#eee}
-  .rollbar button,.add{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.7px}
+
+  header{display:grid;grid-template-columns:1fr auto 1fr}
+  header a{text-align:right;font-size:12px;letter-spacing:1px;line-height:44px}
   .mini{position:static;width:100%;height:auto;aspect-ratio:338/142}
-  fieldset{display:grid;margin:0;grid-template-columns:25% minmax(0,1fr) minmax(0,1.5fr) 25px;border:none;border-bottom:1px solid #ffffff17;padding:14px 0;gap:0 10px}
-  fieldset img{align-self:center;object-fit:cover;grid-row:1/3;width:100%;height:65px}
-  fieldset input{height:29px;border:0;font-size:11.5px;color:#bdbbb8}
-  fieldset input:first-of-type{font:italic 12px Georgia,serif}
-  fieldset textarea{grid-column:2/4;width:100%;min-height:38px;line-height:1.52;font-size:12.5px;color:#eeeae6;resize:none;outline:none;field-sizing:content;overflow-wrap:anywhere;caret-color:ivory}
-  fieldset :is(input,textarea):focus-visible{box-shadow:inset 0 -1px #ffffff52}
-  fieldset button{grid-column:4;grid-row:1/3;margin-inline:-7px;color:#888;font-size:16px}
-  section:empty:after{content:"添加第一张照片，留下一格画面。";display:block;text-align:center;color:#aaa;padding:48px 0;font-size:13px}
-  .group{margin:28px 0}
-  .group .sub{margin:0 0 8px}
-  .group .pair{grid-template-columns:1.45fr 1fr;gap:16px}
-  .group input:nth-child(even){text-align:right}
-  @supports (-webkit-touch-callout:none){
-   form input:not([hidden]),form select{font-size:16px;width:123.0769%;transform-origin:left center;transform:scale(.8125);height:55.385px;margin-block:-5.1925px}
-   form fieldset input:not([hidden]){width:137.93%;height:40px;transform:scale(.725);margin-block:-5.5px}
-   form fieldset textarea{font-size:16px;transform:scale(.78125);transform-origin:top left;width:128%;min-height:49px;margin-bottom:-10.7px}
-  }
-  @media(max-height:700px){.hero canvas,.mini{max-height:27dvh;object-fit:contain}label{margin-top:16px}.files{margin-top:22px}}
+  .switch{height:54px;font-size:13px;letter-spacing:.08em}
+  .switch button{font:22px Georgia;width:44px;color:#ccc}
+  .switch button:first-child{margin-left:-12px}.switch button:last-child{margin-right:-12px}
+  dl{margin:22px 0 0}
+  dt,.note,.links{color:var(--dim);font-size:11px;letter-spacing:.08em}
+  dd{font-size:13px;margin:0;padding:11px 0 13px;line-height:1.65;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .names{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end}
+  .names i,time{color:#aaa9a6;font:italic 16px Georgia;line-height:44px}
+  .note{margin:32px 0 8px;line-height:1.9}
+  .links{display:flex;justify-content:space-between;align-items:center}
+  .links a{line-height:44px}
+  .frame{padding:14px 0;display:grid;grid-template-columns:27% auto 1fr;gap:6px 14px;align-items:center;border-bottom:1px solid var(--line);font-size:12px}
+  .frame img{grid-row:1/3;width:100%;height:65px;object-fit:cover}
+  .frame time{font-size:13px;line-height:1.4}
+  .frame span{color:#c4c2be}
+  .frame p{grid-column:2/4;line-height:1.65;margin:0;white-space:pre-wrap}
+  @media(max-height:700px){.hero canvas,.mini{max-height:27dvh;object-fit:contain}}
   </style><div class="stage"><canvas aria-hidden="true"></canvas><div class="keys"></div></div>
-  <dialog aria-label="编辑收藏"><form novalidate autocomplete="off">
-  <header tabindex="-1" autofocus><button type="button" name="cancel">取消</button>编辑收藏<button name="save">应用</button></header>
-  <nav aria-label="编辑内容"><button type="button">影院</button><button type="button">胶卷</button><button type="button">画面</button><button type="button">片尾</button></nav>
-  <main>
-   <div class="rollbar between" hidden><label><select name="which" aria-label="选择胶卷"></select></label><button type="button" name="more">＋ 新建一卷</button></div>
-   <div data-pane>
-    <div class="hero"><canvas width="780" height="466" aria-label="影院封面预览"></canvas>
-     <button type="button" data-file="wall"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="M3 18l5-5 3 3 5-6 5 6"/></svg>更换背景</button>
+
+  <dialog aria-label="编辑预览"><div class="preview">
+   <header autofocus tabindex="-1"><button type="button">返回</button>编辑预览<a href="https://github.com/Sia-Archer/still-rolling/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">使用说明 ↗</a></header>
+   <nav aria-label="示例内容"><button type="button">影院</button><button type="button">胶卷</button><button type="button">画面</button><button type="button">片尾</button></nav>
+
+   <main>
+    <div class="switch between" hidden><button aria-label="上一卷">‹</button><span></span><button aria-label="下一卷">›</button></div>
+    <div data-pane>
+     <div class="hero"><canvas width="780" height="466" aria-label="影院封面预览"></canvas></div>
+     <div class="room"></div><div class="names"></div>
+     <p class="note">这里是在线示例。想放进自己的照片和留言，<a href="https://github.com/Sia-Archer/still-rolling#readme" target="_blank" rel="noopener noreferrer"><u>请下载自用版</u></a>。</p>
+     <div class="links"><a href="https://github.com/Sia-Archer/still-rolling" target="_blank" rel="noopener noreferrer">Still Rolling · Sia-Archer</a><a href="https://github.com/Sia-Archer/still-rolling/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">个人非商业许可</a></div>
     </div>
-    <label>影院名称<input name="room" maxlength="30" placeholder="为你的影院命名"></label>
-    <div class="pair names"><label>票面署名<input name="cinema" required maxlength="18" placeholder="第一个名字"></label>
-    <i>&amp;</i><label>共同署名<input name="partner" maxlength="18" placeholder="选填"></label></div>
-    <div class="files">
-     <details><summary>保存与迁移</summary><p class="help">导出已应用的整柜内容。导入会替换本页内容。</p>
-     <div class="between"><button type="button" name="exportFile">导出收藏 ↓</button><button type="button" data-file="importFile">导入收藏 ↑</button></div>
-     <p class="help">Still Rolling · 胶卷馆 — Sia-Archer<br><a href="https://github.com/Sia-Archer" target="_blank" rel="noopener noreferrer">原作者</a>　·　<a href="LICENSE" download="Still-Rolling-LICENSE.txt">个人非商业许可</a></p></details>
-     <div class="between"><button type="button" name="fresh">另起空柜</button><span class="help">仅本页有效，刷新前请导出</span></div>
-    </div>
-   </div>
-   <div data-pane hidden>
-    <canvas class="mini" width="676" height="284" aria-label="卷筒预览"></canvas>
-    <label>卷名<input name="title" required maxlength="30" placeholder="海边来信"></label>
-    <label>这一卷想记下什么<input name="purpose" maxlength="64" placeholder="第一次一起看海的那天"></label>
-    <div class="pair"><label>日期<input name="date" placeholder="2026.06.14"></label><label>时间段<input name="range" placeholder="16:55 — 19:02"></label></div>
-    <div class="group" data-pairs="fields"><div class="sub">票底两栏 · 选填</div></div>
-   </div>
-   <div data-pane hidden>
-    <div class="between"><span class="sub">时间、署名和留言均可留空</span><button class="add" type="button" data-file="pictures">＋ 添加照片</button></div>
-    <section></section>
-   </div>
-   <div data-pane hidden>
-    <div class="group" data-pairs="stats"><div class="sub">片尾字幕 · 选填</div></div>
-    <p class="help">左边写名称，右边写内容。只放映填完整的行。</p>
-   </div>
-   <input hidden type="file" name="wall" accept="image/*">
-   <input hidden type="file" multiple accept="image/*" name="pictures">
-   <input hidden type="file" name="importFile" accept=".json">
-  </main>
-  <output role="status"></output>
-  </form></dialog>`
+    <div data-pane hidden><canvas class="mini" width="676" height="284" aria-label="卷筒预览"></canvas><section></section></div>
+    <div data-pane hidden></div>
+    <div data-pane hidden></div>
+   </main>
+  </div></dialog>`
   this.stage=root.querySelector('.stage');this.keys=root.querySelector('.keys')
   this.canvas=root.querySelector('canvas');this.c=this.canvas.getContext('2d')
   this.dialog=root.querySelector('dialog')
-  const form=root.querySelector('form'),f=form.elements
-  f.cancel.onclick=()=>this.dialog.close()
-  f.exportFile.onclick=()=>{
-   const file=new Blob([JSON.stringify(this.data,null,2)],{type:'application/json'})
-   const a=document.createElement('a');a.download='still-rolling.json';a.href=URL.createObjectURL(file)
-   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-  }
-  f.importFile.onchange=async()=>{
-   try{
-    const d=JSON.parse(await f.importFile.files[0].text())
-    if(d.background&&!/^data:image\/(jpeg|png|webp);base64,/.test(d.background)&&!/^assets\/[^/\\:?#]+\.(png|webp|jpe?g)$/i.test(d.background))throw Error()
-    if(!Array.isArray(d.rolls)||typeof d.name!=='string'||d.rolls.some(r=>
-     typeof r.title!=='string'||!Array.isArray(r.frames)||r.frames.some(s=>!/^data:image\/(jpeg|png|webp);base64,/.test(s.src)&&!/^assets\/[^/\\:?#]+\.(png|webp|jpe?g)$/i.test(s.src))||
-     ['stats','fields'].some(k=>r[k]&&(!Array.isArray(r[k])||r[k].some(a=>!Array.isArray(a)||a.length!==2)))||
-     (r.marks&&!Array.isArray(r.marks))||(r.label&&!Array.isArray(r.label))
-    ))throw Error()
-    this.data=d
-   }catch{root.querySelector('output').textContent='请使用从这里导出的本地图片 JSON。'}
-   f.importFile.value=''
-  }
   this.drawerHeight=388;this.stock=loadRolls()
   Promise.all(Object.values(this.stock).map(img=>img.decode())).then(()=>this.draw()).catch(()=>console.warn('Check the bundled roll images.'))
   this.observer=new ResizeObserver(()=>this.resize())
@@ -452,7 +384,7 @@ class FilmCabinet extends HTMLElement {
    if(this.suppress&&e.detail>0){this.suppress=false;return}
    if(!this.busy&&e.target.dataset.act)this.act(e.target.dataset.act)
   })
-  this.data={name:'',rolls:[]}
+  this.loadSamples()
  }
  connectedCallback(){this.observer.observe(this);this.resize();this.loop()}
  disconnectedCallback(){this.observer.disconnect();cancelAnimationFrame(this.raf)}
@@ -463,9 +395,35 @@ class FilmCabinet extends HTMLElement {
   this.canvas.width=Math.round(W*k);this.canvas.height=Math.round(H*k)
   this.c.setTransform(k,0,0,k,0,0);this.render()
  }
- get data(){return structuredClone(this._data)}
- set data(input){
-  const d=structuredClone(input)
+ loadSamples(){
+// Still Rolling · 胶卷馆 — © 2026 Sia-Archer | https://github.com/Sia-Archer | 仅限个人非商业使用，保留署名、来源和 LICENSE。
+// 仅作演示。所有画面、台词、时间、署名均为虚构；没有远程资源或存储。
+const cinema = {
+  cinema: 'Still Rolling',
+  name: 'Arthur & Eve',
+  background:'assets/snow.png', backgroundOffset:82,
+  rolls: [
+    {title:'海边来信', purpose:'留给第一次一起看海的那天。', label:['Sea','Letter'], color:'#b9d0de',
+      date:'2026.06.14', range:'16:55  —  19:02', fields:[['共映时长','2 小时 07 分'],['Arthur 41 / Eve 45','86 句']], marks:Array.from({length:86},(_,i)=>[(i*47%89)/89, i%7>2]), stats:[['Watched together','2h 07m'],['We talked','86 times'],['Kept','4 frames']],
+      frames:[
+        {src:'assets/sea.jpg', time:'16:55', caption:'下车的时候，风比海先到了。', author:'Arthur'},
+        {src:'assets/tower.jpg', time:'17:10', caption:'那座小小的灯塔，我拍到了。', author:'Eve'},
+        {src:'assets/dusk.jpg', time:'18:47', caption:'再等一会儿，等太阳落进水里。', author:'Arthur'},
+        {src:'assets/night.jpg', time:'19:02', caption:'回程的车票，夹在你那本书里了。', author:'Eve'}
+      ]},
+    {title:'末班电车',purpose:'夜归路上，车窗里的一点光。',label:['Last','Train'],color:'#d45946',date:'2026.08.02',
+      frames:[{src:'assets/night.jpg',caption:'今天，坐到了终点。'}]},
+    {title:'橘子汽水',purpose:'夏天的颜色练习。',label:['Orange','Soda'],color:'#edbd59',date:'2026.08.18',
+      frames:[{src:'assets/dusk.jpg'},{src:'assets/tower.jpg'}]},
+    {title:'晴日航线',purpose:'收集蓝色。',label:['After','Rain'],color:'#eee1c6',date:'2026.09.07',
+      frames:[{src:'assets/sea.jpg'},{src:'assets/tower.jpg'}]},
+    {title:'日落之前',purpose:'那些没来得及寄出的明信片。',label:['Before','Sunset'],color:'#d49e94',date:'2026.10.01',
+      frames:[{src:'assets/dusk.jpg'},{src:'assets/night.jpg'}]},
+    {title:'潮汐手记',purpose:'去海岬散步的日子。',label:['Low','Tide'],color:'#bac2b6',date:'2026.10.16',
+      frames:[{src:'assets/tower.jpg'},{src:'assets/sea.jpg'}]}
+  ]
+}
+  const d=cinema
   d.rolls=d.rolls||[]
   for(const r of d.rolls){r.frames=r.frames||[];r.stats=r.stats||[]}
   this.keys.inert=false;d.name=(d.name||'Cinema').replace('＆','&');this._data=d;this.page=0
@@ -484,141 +442,57 @@ class FilmCabinet extends HTMLElement {
  get busy(){return !!this.anim}
  get quiet(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
  get pages(){return Math.max(1,Math.ceil(this._data.rolls.length/6))}
- edit(fresh=false){
-  const dialog=this.dialog,form=dialog.querySelector('form'),f=form.elements
-  const d=fresh?{name:'',cinema:'',rolls:[]}:this.data
-  const selected=!fresh&&!!this.roll
-  const notice=form.querySelector('output'),main=form.querySelector('main')
-  const fields=form.querySelector('section'),nav=[...form.querySelectorAll('nav button')]
-  const panes=form.querySelectorAll('[data-pane]'),bar=form.querySelector('.rollbar')
-  const pairs=k=>form.querySelector('[data-pairs="'+k+'"]')
-  const val=k=>f[k].value.trim()
-  const names=d.name.split(/\s*[&＆]\s*/)
-  f.cinema.value=names.shift();f.partner.value=names.join(' & ');f.room.value=d.cinema||''
-  let current=selected?this.index:Math.min(this.page*6,Math.max(0,d.rolls.length-1))
-  let wall=fresh?null:this.wall
-  const name=()=>[val('cinema').replace(/\s*[＆&]$/,''),val('partner').replace(/^[＆&]\s*/,'')].filter(Boolean).join(' & ')
-  const draw=()=>{
-   if(!panes[0].hidden){
-    const c=panes[0].querySelector('canvas').getContext('2d')
-    c.setTransform(2,0,0,2,0,0)
-    this.shelf(c,0,0,{wall,backgroundOffset:d.backgroundOffset,cinema:val('room'),name:name()})
-    rect(c,0,165,W,68,grad(c,0,165,0,233,'#0b0b0c00','#0b0b0c'))
-   }else if(!panes[1].hidden){
-    const c=panes[1].querySelector('canvas').getContext('2d')
-    c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,338,142)
-    const roll={...d.rolls[current]}
-    if(roll.title!==val('title'))delete roll.label
-    roll.title=val('title')
-    drawRoll(c,cartridge(roll,current,name(),this.stock),159,71,134,-5,1)
-   }
+ preview(){
+  const d=this._data,dialog=this.dialog,main=dialog.querySelector('main')
+  const nav=[...dialog.querySelectorAll('nav button')],panes=dialog.querySelectorAll('[data-pane]')
+  const bar=main.querySelector('.switch')
+  let current=this.roll?this.index:this.page*6
+  const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text??'';return el}
+  const pair=([key,value])=>{
+   const dl=node('dl');dl.append(node('dt',key),node('dd',value));return dl
   }
-  const tab=i=>{
+  const show=i=>{
    nav[0].style.setProperty('--tab-index',i)
    nav.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));panes[j].hidden=j!==i})
-   bar.hidden=!i;main.scrollTop=0;notice.textContent='';draw()
-  }
-  nav.forEach((b,i)=>b.onclick=()=>tab(i))
-  form.oninput=draw
-  form.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>f[b.dataset.file].click())
-  form.querySelector('details').open=false
-  const add=shot=>{
-   const row=document.createElement('fieldset')
-   row.innerHTML='<img alt=""><input aria-label="这格的时间" placeholder="时间"><input aria-label="署名" placeholder="署名"><textarea rows="2" aria-label="画面旁的话" placeholder="留下这一格的话"></textarea><button type="button" aria-label="删除此格">×</button>'
-   row.shot=shot;row.querySelector('img').src=shot.src
-   const inputs=row.querySelectorAll('input,textarea')
-   ;['time','author','caption'].forEach((k,i)=>inputs[i].value=shot[k]||'')
-   row.querySelector('button').onclick=()=>row.remove()
-   fields.append(row)
-  }
-  const read=()=>{
-   const r=d.rolls[current]??={}
-   if(r.title!==val('title'))delete r.label
-   for(const k of ['title','purpose','date','range'])r[k]=val(k)
-   for(const k of ['fields','stats']){
-    r[k]=Array.from(pairs(k).querySelectorAll('.pair'),row=>Array.from(row.children,v=>v.value.trim()))
-   }
-   r.frames=Array.from(fields.children,row=>{
-    const [time,author,caption]=Array.from(row.querySelectorAll('input,textarea'),v=>v.value.trim())
-    return {...row.shot,time,author,caption}
-   })
-  }
-  const load=index=>{
-   current=index
-   const r=d.rolls[index]??={title:'',frames:[]}
-   f.which.replaceChildren(...d.rolls.map((v,i)=>new Option(pad(i+1)+'　'+(v.title||'未命名'),i)))
-   f.which.value=String(index)
-   for(const k of ['title','purpose','date','range'])f[k].value=r[k]||''
-   for(const k of ['fields','stats']){
-    const box=pairs(k)
-    box.querySelectorAll('.pair').forEach(v=>v.remove())
-    for(let i=0;i<(k==='fields'?2:4);i++){
-     const row=document.createElement('div');row.className='pair'
-     for(const [j,h] of ['名称','内容'].entries()){
-      const input=document.createElement('input')
-      input.placeholder=i?h:(k==='fields'?['共映时长','2 小时 07 分']:['Kept','4 frames'])[j]
-      input.setAttribute('aria-label',(k==='fields'?'票底':'片尾')+(i+1)+h)
-      input.value=r[k]?.[i]?.[j]??'';row.append(input)
-     }
-     box.append(row)
-    }
-   }
-   fields.replaceChildren();(r.frames||[]).forEach(add)
-   main.scrollTop=0;draw()
-  }
-  f.which.disabled=selected;f.more.hidden=selected
-  f.which.onchange=()=>{read();load(Number(f.which.value))}
-  f.more.onclick=()=>{
-   read()
-   const blank=d.rolls.findIndex(r=>!r.title)
-   load(blank<0?d.rolls.length:blank);tab(1);f.title.focus()
-  }
-  f.fresh.onclick=()=>{
-   if(!confirm('另起空柜？应用后会替换整柜内容。想保留原来的收藏，请先导出。'))return
-   this.edit(true)
-  }
-  const lock=busy=>{
-   f.save.disabled=f.fresh.disabled=f.more.disabled=busy;f.which.disabled=busy||selected
-   form.querySelectorAll('[data-file]').forEach(b=>b.disabled=busy)
-  }
-  const session=this.editSession={}
-  for(const input of [f.wall,f.pictures]){
-   input.value=''
-   input.onchange=async()=>{
-    lock(true);notice.textContent=''
-    try{
-     for(const file of input.files){
-      const image=await createImageBitmap(file)
-      const k=Math.min(1,1920/Math.max(image.width,image.height))
-      const ctx=surface(Math.max(1,Math.round(image.width*k)),Math.max(1,Math.round(image.height*k)))
-      ctx.drawImage(image,0,0,ctx.canvas.width,ctx.canvas.height);image.close()
-      const src=ctx.canvas.toDataURL('image/jpeg',.9)
-      if(this.editSession!==session)return
-      if(input===f.wall){
-       d.background=src;delete d.backgroundOffset
-       wall=new Image();wall.src=src;await wall.decode()
-       if(this.editSession===session)draw()
-      }else add({src})
-     }
-    }catch{if(this.editSession===session)notice.textContent='图片无法打开，请用 JPEG 或 PNG。'}
-    finally{if(this.editSession===session){input.value='';lock(false)}}
+   bar.hidden=i===0;main.scrollTop=0
+   const r=d.rolls[current],pane=panes[i]
+   bar.querySelector('span').textContent=pad(current+1)+'　'+r.title
+   if(i===0){
+    const c=pane.querySelector('canvas').getContext('2d')
+    c.setTransform(2,0,0,2,0,0)
+    this.shelf(c,0,0,{...d,wall:this.wall})
+    rect(c,0,165,W,68,grad(c,0,165,0,233,'#0b0b0c00','#0b0b0c'))
+    pane.querySelector('.room').replaceChildren(pair(['影院名称',d.cinema]))
+    const [a,b]=d.name.split(' & ')
+    pane.querySelector('.names').replaceChildren(pair(['票面署名',a]),node('i','&'),pair(['共同署名',b]))
+   }else if(i===1){
+    const c=pane.querySelector('canvas').getContext('2d')
+    c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,338,142)
+    drawRoll(c,cartridge(r,current,d.name,this.stock),159,71,134,-5,1)
+    const values=[['卷名',r.title],['这一卷想记下什么',r.purpose],['日期',r.date],['时间段',r.range],...(r.fields||[])]
+    pane.querySelector('section').replaceChildren(...values.filter(v=>v[1]).map(pair))
+   }else if(i===2){
+    pane.replaceChildren(...r.frames.map(f=>{
+     const row=node('div'),img=node('img')
+     row.className='frame';img.src=f.src;img.alt=''
+     row.append(img,node('time',f.time),node('span',f.author),node('p',f.caption))
+     return row
+    }))
+   }else{
+    pane.replaceChildren(...(r.stats.length?r.stats.map(pair):[node('p','这一卷没有片尾字幕。')]))
    }
   }
-  form.onsubmit=e=>{
-   e.preventDefault()
-   if(f.save.disabled)return
-   if(!val('cinema').replace(/[＆&]/g,'').trim()){tab(0);notice.textContent='请填写票面署名。';f.cinema.focus();return}
-   read()
-   const blank=d.rolls.findIndex(r=>!r.title)
-   if(blank>=0){load(blank);tab(1);notice.textContent='请给这一卷取个名字。';f.title.focus();return}
-   d.name=name();d.cinema=val('room')
-   for(const r of d.rolls)for(const k of ['fields','stats'])r[k]=(r[k]||[]).filter(a=>a[0]&&a[1])
-   this.data=d;this.page=Math.floor(current/6);this.render()
-   if(selected)this.take(current)
-   this.dispatchEvent(new CustomEvent('film-change',{detail:this.data,bubbles:true,composed:true}))
-  }
-  lock(false);load(current);tab(selected?1:0)
-  if(!dialog.open)dialog.showModal()
+  nav.forEach((b,i)=>b.onclick=()=>show(i))
+  bar.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   current=(current+(i?1:-1)+d.rolls.length)%d.rolls.length
+   show(nav.findIndex(b=>b.getAttribute('aria-pressed')==='true'))
+  })
+  dialog.querySelector('header button').onclick=()=>dialog.close()
+  const first=this.roll?1:0
+  show(first);dialog.showModal()
+  Promise.allSettled([this.wall.decode(),...Object.values(this.stock).map(i=>i.decode())]).then(()=>{
+   if(dialog.open&&nav[first].getAttribute('aria-pressed')==='true')show(first)
+  })
  }
  down(e){
   if(this.busy||!e.isPrimary||e.button!==0)return
@@ -739,7 +613,7 @@ class FilmCabinet extends HTMLElement {
     const h=this.drawerHeight
     return this.tween(280,t=>this.drawerHeight=mix(h,h<430?474:318,t))
    }
-   case 'edit':return this.edit()
+   case 'preview':return this.preview()
    case 'open':return this.unwind(true)
    case 'back':return this.back()
    case 'return':return this.tween(650,t=>this.pull=1-t,()=>this.rewind())
@@ -763,7 +637,7 @@ class FilmCabinet extends HTMLElement {
   const r=this.roll
   switch(this.mode){
    case 'shelf':
-    key('edit','编辑影院与胶卷',36,36,348,109)
+    key('preview','查看影院与胶卷示例',36,36,348,109)
     key('handle','拖动调整抽屉高度，点按展开或收起',28,this.drawerY(0)-8,205,55)
     this.keys.lastChild.style.cursor='ns-resize'
     this._data.rolls.slice(6*this.page,6*this.page+6).forEach((v,i)=>{
@@ -777,7 +651,7 @@ class FilmCabinet extends HTMLElement {
     key('open','展开票根',222,422,165,75)
     key('back','放回抽屉',0,500,390,344)
     key('back','放回',10,20,60,60)
-    key('edit','编辑影院、卷名和用途',73,23,312,86)
+    key('preview','查看这卷的示例',73,23,312,86)
     break
    case 'ticket':
     key('inspect','轻触拉直，拖动倾斜',14,128,362,472)
