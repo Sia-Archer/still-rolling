@@ -9,9 +9,9 @@
 把 **Film-Cabinet.html** 下载到电脑，用浏览器打开就能用。不用安装，也不用登录。
 
 <p align="center">
-  <a href="https://sia-archer.github.io/still-rolling/Still-Rolling-Single.mp4"><img src="./cover.jpg" width="306" alt="观看 29.8 秒演示：从编辑影院到展开票根、放映胶片"></a>
+  <a href="https://sia-archer.github.io/still-rolling/Still-Rolling-Single.mp4"><img src="./demo.webp" width="306" alt="胶卷馆循环演示：编辑影院、展开票根、放映胶片。点击观看高清原片。"></a>
   <br>
-  <a href="https://sia-archer.github.io/still-rolling/Still-Rolling-Single.mp4">▶ 看一卷「海边来信」 · 30 秒</a>
+  <a href="https://sia-archer.github.io/still-rolling/Still-Rolling-Single.mp4">▶ 看高清演示「海边来信」 · 30 秒</a>
 </p>
 
 ### 做一卷胶卷
